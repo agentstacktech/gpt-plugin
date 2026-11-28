@@ -24,12 +24,12 @@ For the current ChatGPT Web setup and continuing in ChatGPT Work on a phone, fol
 
 ## Auth
 
-`mcp.json` declares the bundled MCP as `mixed` auth with OAuth Dynamic Client Registration (`extensions.com.openai.auth`). This matches the server: public discovery and tool scanning work without credentials; account data and mutations use the host's OAuth Connect flow. No client secret or fixed token is shipped. The server publishes OAuth discovery at:
+`mcp.json` declares the bundled MCP as OAuth-only with Dynamic Client Registration (`extensions.com.openai.auth`). Complete the host's Connect flow before regular tool use. The service still exposes public protocol-discovery routes where MCP clients need them, but the plugin does not advertise mixed anonymous/OAuth access. No client secret or fixed token is shipped. The server publishes OAuth discovery at:
 
 - `https://agentstack.tech/mcp/.well-known/oauth-protected-resource`
 - `https://agentstack.tech/mcp/.well-known/oauth-authorization-server`
 
-The server answers `initialize` and `tools/list` without a token. Sign-in is the plugin connector's **Connect** button, not a second custom MCP server. Both tools declare their available no-auth and OAuth modes; account data and protected operations use OAuth.
+The server answers `initialize` and `tools/list` without a token so hosts can discover it. The plugin itself is OAuth-only, and both tools advertise OAuth2. Sign-in is the bundled connector's **Connect** button, not a second custom MCP server.
 
 Both tools target the same remote connector: use `agentstack.read` for read/evaluate batches and `agentstack.execute` when the batch may mutate data or run heavy work.
 
@@ -53,9 +53,9 @@ No API key in `mcp.json`. No fixed `Authorization` header.
 
 | Symptom | Likely cause | Fix |
 |---------|----------------|-----|
-| No MCP / “local only” | Old ZIP without `mcp.json`, or Actions-only setup | Rebuild ZIP; import directory package |
+| No MCP / “local only” | Old ZIP without root `mcp.json`, an OpenAI listing draft that has not been updated, or Actions-only setup | Rebuild the ZIP; upload it in the OpenAI Plugins portal; under **MCPs**, connect and scan the bundled endpoint. A GitHub push alone does not update the listing. |
 | Review test cases are missing | Cases are supplied by the root Agent Plugins manifest | Add five positive and three negative MCP cases in `plugin.json`; enter reviewer credentials in the portal, never in the ZIP |
-| Plugin lists MCP, page has no AgentStack server | Codex loaded root `plugin.json` but did not find its required `.codex-plugin/plugin.json` entrypoint | Ship `.codex-plugin/plugin.json` → `.mcp.json`; server keys only the documented HTTP fields; restart Codex after ZIP install |
+| Plugin appears, but its MCP server is absent | The installed copy or public listing still uses an older package, or the publisher has not connected the server in the portal | Confirm the current ZIP contains root `mcp.json` and `.mcp.json`; upload it to the portal and connect/scan `https://agentstack.tech/mcp`. For a local Codex install, restart after importing the package. |
 | Newspaper / shield icon after install | Skill lacks `agents/openai.yaml` icons | Ship `skills/get-started/agents/openai.yaml` and `assets/icon.png` |
 | Empty tools list | Connector scan or session issue | Retry Connect; probe `tools/list` via [mcp_connector_scan_live_test.py](../../agentstack-core/scripts/mcp_connector_scan_live_test.py); expect `agentstack.execute` and `agentstack.read` |
 | Unauthorized after Connect | Connector still unsigned or stale token | Pick `plugin_connect_oauth` or `browser_connect_help` from `auth_choices`; re-probe with `auth.get_profile` |

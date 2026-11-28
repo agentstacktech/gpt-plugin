@@ -4,14 +4,16 @@ Package shape follows [Package your plugin](https://developers.openai.com/plugin
 
 Custom GPT Actions (`openapi/agentstack-mcp.yaml`) stay in this repo for the Actions path. The directory ZIP includes the portable root `plugin.json`/`mcp.json` pair and the Codex `.codex-plugin/plugin.json`/`.mcp.json` pair.
 
+A GitHub push does not update an OpenAI Directory draft or published listing. Upload this ZIP in the Plugins portal and connect/scan the bundled server under **MCPs**. After installation, each user still completes **Connect** and OAuth for their account.
+
 `mcp.json` is a remote server, not a local process:
 
 - `type` is `streamable-http` (Perplexity also accepts this value; do not switch it to `stdio`)
 - `url` is `https://agentstack.tech/mcp`
-- `extensions.com.openai.auth` is `mixed` with OAuth Dynamic Client Registration (`client.mode: dcr`)
+- `extensions.com.openai.auth` is `oauth` with Dynamic Client Registration (`client.mode: dcr`)
 - no client secret, API key, or fixed headers in the file
 
-The public connector supports anonymous discovery and OAuth-protected user operations. Perplexity skips local `stdio` servers, servers with no `type`, and servers that require fixed headers. Re-import this package so the connector is the remote URL above.
+The plugin connector is OAuth-only; the MCP service can still expose public discovery routes for protocol setup, but the plugin does not declare mixed anonymous/OAuth access. Perplexity skips local `stdio` servers, servers with no `type`, and servers that require fixed headers. Re-import this package so the connector is the remote URL above.
 
 ## Perplexity
 

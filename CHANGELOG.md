@@ -43,7 +43,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Restored the MCP entry name `agentstack`; the root `mcp.json` remains the portable/ChatGPT manifest, while `.mcp.json` is the Codex manifest with `oauth_resource`.
 - Root `plugin.json` owns public Agent Plugins review metadata; the Codex compatibility manifest remains a separate desktop entrypoint.
 - Skill listing icons: `skills/get-started/agents/openai.yaml` and `skills/get-started/assets/icon.png` (same mark as `assets/logo.png`).
-- Connector auth is `mixed` with OAuth DCR declared in root `mcp.json`. The server answers discovery without a token and uses the bundled connector for account OAuth; the onboarding skill does not ask for a second custom MCP server.
+- Connector auth is OAuth-only with DCR declared in root `mcp.json`. The service keeps its public protocol-discovery routes, while regular plugin use goes through host Connect; the onboarding skill does not ask for a second custom MCP server.
 - Listing icons are one opaque RGB tile. `logo.png` and `logo-dark.png` are the same file, so the mark does not change after install. The connector icon matches it.
 - Root `mcp.json` follows the current Agent Plugins schema with `extensions.com.openai.auth`; the Codex `.mcp.json` remains its separate HTTP + `oauth_resource` entrypoint.
 
