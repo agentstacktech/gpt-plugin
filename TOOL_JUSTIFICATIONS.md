@@ -2,13 +2,18 @@
 
 ## Directory MCP scan
 
-`tools/list` on `https://agentstack.tech/mcp` advertises one tool.
+`tools/list` on `https://agentstack.tech/mcp` advertises two tools on one remote MCP connector.
 
 | Tool | Annotations |
 |------|-------------|
 | `agentstack.execute` | readOnlyHint=false, destructiveHint=true, openWorldHint=true, idempotentHint=false |
+| `agentstack.read` | readOnlyHint=true, destructiveHint=false, openWorldHint=false, idempotentHint=true |
 
-**Justification:** One tool runs a named AgentStack action for the connected account. It can create, update, and delete project data, so it is not read-only and can be destructive. It can also send notifications, email, or webhooks outside the workspace, so openWorldHint is true. The same arguments can create another resource, so it is not idempotent. The plugin listing does not sell plans or digital goods in ChatGPT; the model must not start checkout or a new subscription.
+**`agentstack.execute` justification:** Runs named AgentStack actions for the connected account. It can create, update, and delete project data, so it is not read-only and can be destructive. It can also send notifications, email, or webhooks outside the workspace, so openWorldHint is true. Repeating a call can create another resource, so it is not idempotent.
+
+**`agentstack.read` justification:** Runs read-only and evaluation batches. The server rejects mutation steps on this tool, so it is read-only, non-destructive, and does not create external side effects. Repeating a read/evaluation batch is idempotent.
+
+The plugin listing does not sell plans or digital goods in ChatGPT; the model must not start checkout or a new subscription.
 
 ## GPT Actions (Custom GPT)
 

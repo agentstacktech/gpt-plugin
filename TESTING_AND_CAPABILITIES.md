@@ -11,7 +11,7 @@ Two paths — do not mix steps ([MCP_CONNECT.md](MCP_CONNECT.md) · [GPT_QUICKST
 - [ ] Human completed **Connect** on connector **agentstack** (OAuth at agentstack.tech).
 - [ ] Agent called `auth.get_profile` via `agentstack.execute` before discovery or project reads.
 - [ ] On 401/403: agent surfaces **Connect** again — not `auth.login` or Device Code in chat.
-- [ ] `tools/list` shows one tool: `agentstack.execute`.
+- [ ] `tools/list` shows `agentstack.execute` and `agentstack.read` on the same MCP connector.
 - [ ] Smoke prompt: “List my AgentStack projects” → `projects.get_projects`.
 - [ ] Eval suite: [EVAL_PROMPTS.md](EVAL_PROMPTS.md) (directory section) · `evals/prompts.yaml`.
 

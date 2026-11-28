@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$comment": "Template for ChatGPT Developer Mode MCP Connector. Paste fields into Create app UI; do not commit real API keys. Agent Plugins directory ZIP uses host Connect — see MCP_CONNECT.md.",
   "name": "AgentStack",
-  "description": "Work Graph control plane: bound project starts at agents.work_next (recipe mcp_work_loop_v1) via one MCP tool (agentstack.execute). Catalog search is fallback.",
+  "description": "Work Graph control plane: bound project starts at agents.work_next (recipe mcp_work_loop_v1) via one remote MCP connector with agentstack.execute and agentstack.read. Catalog search is fallback.",
   "mcp_server_url": "https://agentstack.tech/mcp",
   "auth_ladder": {
     "human_first": true,
@@ -30,7 +30,7 @@
       "note": "Custom GPT / headless automation only — not Agent Plugins directory ZIP (use Connect + auth.get_profile)."
     }
   },
-  "expected_tools_list": ["agentstack.execute"],
+  "expected_tools_list": ["agentstack.execute", "agentstack.read"],
   "verify_script": "python agentstack-core/scripts/mcp_connector_scan_live_test.py",
   "docs": "https://github.com/agentstacktech/AgentStack/blob/master/docs/plugins/MCP_CHATGPT_GEMINI_GUIDE_RU.md"
 }

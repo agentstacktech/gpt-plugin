@@ -1,10 +1,10 @@
 # AgentStack GPT — Quick Start
 
-Get AgentStack working in ChatGPT in a few steps.
+Get AgentStack working in ChatGPT in a few steps. For the current ChatGPT browser and mobile Work flow, start with [CHATGPT_WEB_MOBILE.md](CHATGPT_WEB_MOBILE.md).
 
-**Preferred flow (directory MCP):** import the plugin ZIP → human **Connect** on **agentstack** → agent calls `auth.get_profile` → bind `context.project_id` → `agents.work_next` / `agentstack.execute`. Details: [MCP_CONNECT.md](MCP_CONNECT.md).
+**Preferred flow (directory MCP):** connect the remote MCP in ChatGPT Web or install the published listing → human completes OAuth → agent calls `auth.get_profile` → bind `context.project_id` → `agents.work_next` / `agentstack.execute`. Continue in mobile ChatGPT Work with the same account when the plugin is available there. Details: [CHATGPT_WEB_MOBILE.md](CHATGPT_WEB_MOBILE.md) and [MCP_CONNECT.md](MCP_CONNECT.md).
 
-**Custom GPT Actions** (below) is a second path — API key or ecosystem OAuth on your own GPT via OpenAPI; it does not replace directory Connect.
+**Custom GPT Actions** (below) is a separate compatibility path — API key or ecosystem OAuth on a GPT via OpenAPI; it does not install the MCP plugin or replace directory Connect.
 
 **Anonymous project bootstrap** (`projects.create_project_anonymous`) is **Actions-only** — for directory MCP, use **Connect** instead unless the user explicitly refuses sign-in ([MCP_CONNECT.md](MCP_CONNECT.md)).
 
@@ -26,7 +26,7 @@ The installable package is `plugin.json` + `mcp.json` + `skills/get-started/`. B
 
 Hosts that only offer a **local** connector cannot use that option for this plugin. Local stdio is not in the package. On Perplexity, import the GitHub repo or the ZIP, then choose **Remote** and connect. Sign in with AgentStack when the host opens OAuth. Do not paste an API key into chat.
 
-1. Upload/install the ZIP ([DIRECTORY_SUBMIT.md](DIRECTORY_SUBMIT.md)).
+1. **End users:** install the approved AgentStack listing from the ChatGPT Plugin Directory. **Publisher:** build and upload the ZIP ([DIRECTORY_SUBMIT.md](DIRECTORY_SUBMIT.md)). For a private browser connection without a listing, follow [CHATGPT_WEB_MOBILE.md](CHATGPT_WEB_MOBILE.md).
 2. Open the host **MCP** / **MCPs** tab → connector **agentstack** → **Connect** → sign in at **https://agentstack.tech**.
 3. In chat: confirm Connect done → probe with `auth.get_profile` before discovery or project reads.
 
@@ -178,7 +178,7 @@ When adding or verifying the Action, OpenAI may show **"Tool scan failed: Intern
 1. ChatGPT → Settings → Security and login → **Developer mode** ON.
 2. Settings → Plugins → **Create** → MCP server URL: `https://agentstack.tech/mcp`.
 3. Auth: API Key header `X-API-Key`, or OAuth (well-known URLs above).
-4. Expect **one tool** in the list: `agentstack.execute`.
+4. Expect two tools from the same connector: `agentstack.execute` (write-capable batches) and `agentstack.read` (read-only batches).
 5. In chat: **+** → More → select AgentStack.
 
 Details, auth matrix, and troubleshooting: [MCP_CHATGPT_GEMINI_GUIDE_RU.md](../../docs/plugins/MCP_CHATGPT_GEMINI_GUIDE_RU.md).

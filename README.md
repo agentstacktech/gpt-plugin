@@ -2,7 +2,9 @@
 
 Installable Agent Plugin for **ChatGPT**, **Codex**, and other Agent Plugins hosts (including **Perplexity**). The connector is remote Streamable HTTP at `https://agentstack.tech/mcp`. There is no local stdio server.
 
-The server exposes one MCP tool, `agentstack.execute`. Action names come from the live `/mcp/actions` catalog.
+The server exposes one remote MCP connector with two tools: `agentstack.execute` for write-capable batches and `agentstack.read` for read-only batches. Action names come from the live `/mcp/actions` catalog.
+
+**ChatGPT Web:** connect the remote MCP from the browser and use it in ChatGPT Work. **Mobile:** the private custom MCP connection is web-only; mobile use requires the approved AgentStack listing to be available in ChatGPT Work. See [CHATGPT_WEB_MOBILE.md](CHATGPT_WEB_MOBILE.md).
 
 **Directory plugin (ChatGPT / Codex / Perplexity):** the human completes **Connect** on the bundled `agentstack` MCP connector (OAuth at agentstack.tech). The agent then calls `auth.get_profile`, binds `context.project_id`, and uses `agents.work_next` — not `auth.login` or Device Code in chat. See [MCP_CONNECT.md](MCP_CONNECT.md).
 
@@ -22,11 +24,15 @@ AgentStack is a full backend ecosystem: 8DNA hierarchical data, Rules Engine, Bu
 
 ## Quick Start
 
-### Directory plugin (recommended)
+### ChatGPT browser and mobile
 
-1. Install the plugin (ChatGPT, Codex, or Perplexity) from the directory ZIP — remote MCP at `https://agentstack.tech/mcp` ([DIRECTORY_SUBMIT.md](DIRECTORY_SUBMIT.md)).
-2. **Connect** in the host UI (plugin MCP connectors → **agentstack** → Connect).
-3. Agent: `auth.get_profile` → set `options.context.project_id` → `agents.work_next` ([MCP_CONNECT.md](MCP_CONNECT.md)).
+1. Connect in ChatGPT Web, then use **Work** and **@AgentStack** in the browser.
+2. For mobile, install and connect the approved AgentStack Plugin Directory listing, then use **Work** on the same account/workspace.
+3. Full setup and troubleshooting: [CHATGPT_WEB_MOBILE.md](CHATGPT_WEB_MOBILE.md).
+
+### Directory plugin for other hosts
+
+Install the approved listing and **Connect** the bundled `agentstack` MCP connector with OAuth. Publisher ZIP build and submission steps are in [DIRECTORY_SUBMIT.md](DIRECTORY_SUBMIT.md).
 
 ### Custom GPT Actions (optional)
 

@@ -8,9 +8,10 @@ Custom GPT Actions (`openapi/agentstack-mcp.yaml`) stay in this repo for the Act
 
 - `type` is `streamable-http` (Perplexity also accepts this value; do not switch it to `stdio`)
 - `url` is `https://agentstack.tech/mcp`
-- no `extensions`, API key, or fixed headers in the file (the schema allows only `type` and `url`)
+- `extensions.com.openai.auth` is `mixed` with OAuth Dynamic Client Registration (`client.mode: dcr`)
+- no client secret, API key, or fixed headers in the file
 
-Perplexity skips local `stdio` servers, servers with no `type`, and servers that require fixed headers. A host that only offers a local connector will report that type as unavailable. Re-import this package so the connector is the remote URL above.
+The public connector supports anonymous discovery and OAuth-protected user operations. Perplexity skips local `stdio` servers, servers with no `type`, and servers that require fixed headers. Re-import this package so the connector is the remote URL above.
 
 ## Perplexity
 
@@ -37,11 +38,15 @@ node provided_plugins/scripts/audit-gpt-plugin.mjs
 
 ## Portal steps (founder)
 
-1. Open ChatGPT Plugins as an organization owner (or a member with Apps Management Write) and complete developer verification.
-2. Upload the ZIP. Resolve the copied findings, then upload again. Do not add `apps`, `.app.json`, hooks, or screenshots. This server has no custom UI, and the directory rejects screenshots unless a scan reports a UI template. Plugin-level review test cases are omitted because the ZIP contains both portable and Codex MCP manifests.
+1. Open [Plugins](https://platform.openai.com/plugins) as an organization owner (or a member with Apps Management Write) and complete developer verification.
+2. Upload the ZIP. Resolve the copied findings, then upload again. Do not add `apps`, `.app.json`, hooks, or screenshots. This server has no custom UI, and the directory rejects screenshots unless a scan reports a UI template. OpenAI reads the portable root `plugin.json` and root `mcp.json`; the Codex manifest is a compatibility entrypoint and does not replace the root review metadata.
 3. On MCPs, connect `https://agentstack.tech/mcp` and finish OAuth. Listing URLs must return their own pages, not the homepage shell: `public/privacy-policy/index.html`, `public/terms-of-service/index.html`, and `public/support/index.html` (nginx exact matches). Re-run the privacy assessment after that frontend build is live. Domain proof is already served at `https://agentstack.tech/.well-known/openai-apps-challenge` from `agentstack-frontend/public/.well-known/openai-apps-challenge` (exact token, no extra newline). If the portal shows a different token, replace that file and ship the frontend. Do not append a second token.
-4. Rescan tools. The live list is one tool, `agentstack.execute`, with `readOnlyHint: false`, `destructiveHint: true`, and `openWorldHint: true`.
-5. In Review details, add a test account and a demo video URL. The ZIP does not include credentials or `demo_recording_url`; add review test cases in the portal if required.
+4. Rescan tools. The live list has two tools on the same MCP connector: `agentstack.execute` (`readOnlyHint: false`, `destructiveHint: true`, `openWorldHint: true`, `idempotentHint: false`) and `agentstack.read` (`readOnlyHint: true`, `destructiveHint: false`, `openWorldHint: false`, `idempotentHint: true`). Use the per-tool justifications in `TOOL_JUSTIFICATIONS.md` if the review form asks for them.
+5. In Review details, enter dedicated reviewer credentials for a fully featured demo account with sample data. Credentials stay in the secure portal and out of the ZIP. The root `plugin.json` imports five positive and three negative test cases; run every case against that account before submitting. Record the walkthrough using [DEMO_WALKTHROUGH.md](DEMO_WALKTHROUGH.md) and add its accessible URL in Review details—the package has no recording URL yet.
 6. Submit for review. Publish only after approval.
 
 `plugin.json` `name` is `agentstack`. Later uploads must keep that name and use a new `version` only when Lance orders a version bump.
+
+## Mobile availability
+
+The private **Add custom MCP server** flow is for ChatGPT Web. For ChatGPT mobile, the AgentStack plugin must be approved and available through the Plugin Directory; users then connect the listing and invoke it from **Work** with the same account. OpenAI's [plugin guidelines](https://developers.openai.com/plugins/plugin-guidelines) require published plugins to work reliably on desktop and mobile. Do not tell end users to import the publisher ZIP or install the Codex desktop entrypoint.
