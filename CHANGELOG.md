@@ -24,7 +24,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Align the directory listing and review materials with the live two-tool MCP surface (`agentstack.execute` + `agentstack.read`).
 - Keep OAuth instructions visible in the OpenAI scanner-safe handshake and align its accepted tool keys with OpenAI's documented per-tool `securitySchemes` field.
 - Document one shared ChatGPT/Codex plugin listing backed by the same remote MCP; clarify ChatGPT Web setup, mobile Plugin Directory requirements, and Work usage across devices.
-- Clarify that Codex's bundled MCP stays scoped to the AgentStack plugin, and document the known Codex desktop UI discrepancy where a plugin connector can be missing from the global MCP settings list even when it appears in plugin details.
 
 ### Added
 
@@ -34,6 +33,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- Restore AgentStack under Codex MCP settings after GitHub import. Codex 26.1120 rejects per-server `extensions` during runtime registration. GitHub imports use OAuth discovery and the OpenAI submission ZIP includes explicit OAuth DCR settings.
 - Session probe: instructions and `get-started` skill forbid inventing `agentstack.agentstack.execute` (connector-id double prefix). Call `tools/list` name `agentstack.execute` / `agentstack_execute`. Core accepts the double-prefix as a `tools/call` alias.
 - Codex/ChatGPT auth: human-first Connect ladder in `get-started`, overrides, and manifests; Core returns `auth_choices` for openai directory MCP clients (`mcp_client_family`).
 
@@ -44,9 +44,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Restored the MCP entry name `agentstack`; the root `mcp.json` remains the portable/ChatGPT manifest, while `.mcp.json` is the Codex manifest with `oauth_resource`.
 - Root `plugin.json` owns public Agent Plugins review metadata; the Codex compatibility manifest remains a separate desktop entrypoint.
 - Skill listing icons: `skills/get-started/agents/openai.yaml` and `skills/get-started/assets/icon.png` (same mark as `assets/logo.png`).
-- Connector auth is OAuth-only with DCR declared in root `mcp.json`. The service keeps its public protocol-discovery routes, while regular plugin use goes through host Connect; the onboarding skill does not ask for a second custom MCP server.
+- Connector auth uses OAuth for regular plugin use through host Connect. The service keeps its public protocol discovery routes.
 - Listing icons are one opaque RGB tile. `logo.png` and `logo-dark.png` are the same file, so the mark does not change after install. The connector icon matches it.
-- Root `mcp.json` follows the current Agent Plugins schema with `extensions.com.openai.auth`; the Codex `.mcp.json` remains its separate HTTP + `oauth_resource` entrypoint.
 
 ## [0.4.18] - 2026-09-08
 

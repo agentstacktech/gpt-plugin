@@ -6,11 +6,11 @@ Custom GPT Actions (`openapi/agentstack-mcp.yaml`) stay in this repo for the Act
 
 A GitHub push does not update an OpenAI Directory draft or published listing. Upload this ZIP in the Plugins portal and connect/scan the bundled server under **MCPs**. After installation, each user still completes **Connect** and OAuth for their account.
 
-`mcp.json` is a remote server, not a local process:
+The root `mcp.json` declares the remote server. The packager adds the portal authentication settings to `mcp.json` inside the submission ZIP.
 
 - `type` is `streamable-http` (Perplexity also accepts this value; do not switch it to `stdio`)
 - `url` is `https://agentstack.tech/mcp`
-- `extensions.com.openai.auth` is `oauth` with Dynamic Client Registration (`client.mode: dcr`)
+- In the submission ZIP, `extensions.com.openai.auth` is `oauth` with Dynamic Client Registration (`client.mode: dcr`)
 - no client secret, API key, or fixed headers in the file
 
 The plugin connector is OAuth-only; the MCP service can still expose public discovery routes for protocol setup, but the plugin does not declare mixed anonymous/OAuth access. Perplexity skips local `stdio` servers, servers with no `type`, and servers that require fixed headers. Re-import this package so the connector is the remote URL above.
@@ -24,15 +24,15 @@ The plugin connector is OAuth-only; the MCP service can still expose public disc
 
 ## Build the ZIP
 
-From the AgentStack workspace:
+From the root of the GPT plugin repository:
 
 ```bash
-python provided_plugins/scripts/pack-gpt-plugin.py
+python scripts/pack-plugin.py
 ```
 
-The archive is `provided_plugins/gpt-plugin/.publish/agentstack-plugin.zip`. Files sit at the archive root. `.git` is omitted.
+The archive is `.publish/agentstack-plugin.zip`. Files sit at the archive root. For a Codex GitHub import, use the repository URL so Codex receives the compatible server declaration.
 
-Check the package first:
+The full workspace also provides a package audit. Run it from the AgentStack workspace:
 
 ```bash
 node provided_plugins/scripts/audit-gpt-plugin.mjs

@@ -3,17 +3,7 @@
   "mcpServers": {
     "agentstack": {
       "type": "streamable-http",
-      "url": "https://agentstack.tech/mcp",
-      "extensions": {
-        "com.openai": {
-          "auth": {
-            "type": "oauth",
-            "client": {
-              "mode": "dcr"
-            }
-          }
-        }
-      }
+      "url": "https://agentstack.tech/mcp"
     }
   }
 }
