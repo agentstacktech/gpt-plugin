@@ -24,7 +24,7 @@
       "interface": {
         "displayName": "AgentStack",
         "shortDescription": "Work Graph control plane",
-        "longDescription": "AgentStack Work Graph control plane. OAuth is started by the host's actual Connect/Authenticate control, or by codex mcp login agentstack on the same Codex host. A chat reply cannot open a browser tab; if a setup chat has no AgentStack tools and no same-host shell, it cannot verify or launch OAuth. Do not assume sign-in is needed from missing tools alone. After tools load, check auth.get_profile. After session_ready, bind context.project_id and call agents.work_next before catalog search.\n\nChatGPT browser: connect from the plugin control if shown and use in Work. ChatGPT mobile: use the approved Plugin Directory listing with the connected account; private custom MCP setup is web-only.\n\nOne connector provides agentstack.execute (write-capable batches) and agentstack.read (read-only batches). Confirm destructive changes with the user. No checkout or subscriptions in chat.",
+        "longDescription": "AgentStack Work Graph control plane. The approved public listing connects regular ChatGPT conversations and supported Codex surfaces to the same remote MCP. Use @AgentStack in a Chat or Work conversation after installing and connecting the public listing. A personal plugin imported from GitHub may be marked Desktop only, even when its MCP URL is remote; it cannot run in regular ChatGPT on web or mobile.\n\nOAuth is started by the host's Connect/Authenticate control, or by codex mcp login agentstack on the same Codex host. A chat reply cannot open a browser tab; missing tools alone do not prove sign-in is needed. After tools load, check auth.get_profile. After session_ready, bind context.project_id and call agents.work_next before catalog search.\n\nOne connector provides agentstack.execute (write-capable batches) and agentstack.read (read-only batches). Confirm destructive changes with the user. No checkout or subscriptions in chat.",
         "developerName": "AgentStack",
         "category": "Developer Tools",
         "capabilities": [
@@ -111,7 +111,7 @@
         }
       },
       "publication": {
-      "release_notes": "Version 0.5.0: AgentStack connects ChatGPT and Codex to the same remote MCP at https://agentstack.tech/mcp over Streamable HTTP and OAuth DCR. The connector provides agentstack.execute for write-capable batches and agentstack.read for read-only batches. ChatGPT users can use the approved directory listing in Work on desktop and mobile. Custom GPT Actions remain a separate integration in openapi/."
+      "release_notes": "Version 0.5.0: AgentStack connects regular ChatGPT Chat, Work, and supported Codex surfaces to the same remote MCP at https://agentstack.tech/mcp over Streamable HTTP and OAuth DCR. The public directory package includes the get-started MCP dependency and portable manifests; Codex-only import manifests stay outside the public ZIP. Custom GPT Actions remain a separate integration in openapi/."
       }
     },
     "com.agentstack": {

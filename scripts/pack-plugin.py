@@ -17,8 +17,6 @@ SKIP_DIRS = {".git", ".publish"}
 REQUIRED_PUBLISH = (
     "plugin.json",
     "mcp.json",
-    ".mcp.json",
-    ".codex-plugin/plugin.json",
     "skills/get-started/SKILL.md",
     "skills/get-started/agents/openai.yaml",
     "skills/get-started/scripts/codex-connect.py",
@@ -62,7 +60,14 @@ def main() -> int:
             if path.suffix.lower() == ".zip":
                 continue
             arc = rel.as_posix()
-            if arc in {"scripts/pack-plugin.py", "scripts/portal-mcp-auth.json"}:
+            # The public directory package uses portable root manifests. Keep
+            # Codex-only compatibility wiring in the GitHub source, not the ZIP.
+            if arc in {
+                "scripts/pack-plugin.py",
+                "scripts/portal-mcp-auth.json",
+                ".mcp.json",
+                ".codex-plugin/plugin.json",
+            }:
                 continue
             if "\\" in arc or arc.startswith("/") or ".." in rel.parts:
                 print(f"FAIL unsafe path {arc}", file=sys.stderr)
@@ -81,6 +86,10 @@ def main() -> int:
         if "mcp.json" not in names:
             print("FAIL ZIP missing mcp.json — hosts will not expose MCP", file=sys.stderr)
             return 1
+        for codex_only in (".mcp.json", ".codex-plugin/plugin.json"):
+            if codex_only in names:
+                print(f"FAIL public ZIP includes Codex-only manifest {codex_only}", file=sys.stderr)
+                return 1
     print(f"OK {dest} ({count} files, {dest.stat().st_size} bytes)")
     return 0
 

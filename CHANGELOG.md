@@ -21,6 +21,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- Make the public directory ZIP portable by excluding Codex-only MCP manifests, and document that GitHub personal imports are Desktop only while the approved public listing serves regular ChatGPT Chat and mobile.
 - Declare the bundled AgentStack MCP as a `get-started` skill dependency so the installation-created onboarding chat receives its required tools.
 - Clarify that setup chats cannot open OAuth browser tabs and must not infer authentication is required from missing tools alone.
 - Align the directory listing and review materials with the live two-tool MCP surface (`agentstack.execute` + `agentstack.read`).

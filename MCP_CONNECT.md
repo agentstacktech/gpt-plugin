@@ -6,12 +6,12 @@
 
 | Integration | Files | What the user sees |
 |-------------|-------|-------------------|
-| **Directory plugin** | Root `plugin.json` + root `mcp.json` + `skills/`; Codex compatibility files are also shipped | The root `mcp.json` declares the `agentstack` server with Streamable HTTP. The submission ZIP adds explicit OAuth settings for the OpenAI Plugins portal. Both manifests point to the same server. |
+| **Directory plugin** | Portable root `plugin.json` + root `mcp.json` + `skills/` | The public ZIP uses the remote `agentstack` server with Streamable HTTP and OAuth DCR. Codex-only compatibility files stay in the GitHub source and are excluded from the public ZIP. |
 | **Custom GPT Actions** | `openapi/agentstack-mcp.yaml` | REST `list_actions` / `execute_tool` — **not** the same UI as directory MCP |
 
 If you only created a Custom GPT with Actions, it will not add an MCP connector to ChatGPT's Plugins list. Set up ChatGPT MCP from the browser or install the approved listing as described in [CHATGPT_WEB_MOBILE.md](./CHATGPT_WEB_MOBILE.md); GPT Actions are a separate path ([GPT_QUICKSTART.md](./GPT_QUICKSTART.md)).
 
-For the current ChatGPT Web setup and continuing in ChatGPT Work on a phone, follow [CHATGPT_WEB_MOBILE.md](./CHATGPT_WEB_MOBILE.md). ChatGPT reads the portable root package; `.codex-plugin/` is only a Codex compatibility fallback.
+For regular ChatGPT Chat and mobile setup, follow [CHATGPT_WEB_MOBILE.md](./CHATGPT_WEB_MOBILE.md). ChatGPT reads the portable root package; `.codex-plugin/` and `.mcp.json` are Codex compatibility files and are excluded from the public directory ZIP.
 
 ## Directory package checklist
 
@@ -20,7 +20,7 @@ For the current ChatGPT Web setup and continuing in ChatGPT Work on a phone, fol
 3. Upload ZIP in the ChatGPT Plugins portal (org owner + developer verification)
 4. On **MCPs** tab: connect server → OAuth sign-in to AgentStack
 5. Rescan tools — expect `agentstack.execute` and `agentstack.read` from the same `agentstack` connector (never invent `agentstack.agentstack.execute`; that double-prefix is a host namespacing mistake — call the names returned by `tools/list`)
-6. A private custom MCP connection is a web path. For mobile Work, the approved AgentStack Plugin Directory listing must be available to the user's account/workspace. See [CHATGPT_WEB_MOBILE.md](./CHATGPT_WEB_MOBILE.md).
+6. A private custom MCP connection is a web path. For mobile Chat or Work, the approved AgentStack Plugin Directory listing must be available to the user's account/workspace. See [CHATGPT_WEB_MOBILE.md](./CHATGPT_WEB_MOBILE.md).
 
 ## Auth
 

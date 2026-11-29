@@ -2,7 +2,9 @@
 
 Package shape follows [Package your plugin](https://developers.openai.com/plugins/build/plugins) and [Upload and submit your plugin](https://developers.openai.com/plugins/deploy/submission).
 
-Custom GPT Actions (`openapi/agentstack-mcp.yaml`) stay in this repo for the Actions path. The directory ZIP includes the portable root `plugin.json`/`mcp.json` pair and the Codex `.codex-plugin/plugin.json`/`.mcp.json` pair.
+Custom GPT Actions (`openapi/agentstack-mcp.yaml`) stay in this repo for the Actions path. The public directory ZIP contains the portable root `plugin.json`/`mcp.json` pair and skills. Codex-only `.codex-plugin/plugin.json` and `.mcp.json` stay in the GitHub source and are excluded from the public ZIP.
+
+**Important:** importing this GitHub repository into a personal plugin marketplace is a desktop testing path. OpenAI marks GitHub-imported plugins that declare an MCP server in `mcp.json` or `.mcp.json` as **Desktop only**, even when the URL is remote. To use AgentStack in regular ChatGPT chats on web or mobile, install the approved public Plugin Directory listing. Do not use the personal GitHub import for that workflow. See [OpenAI's GitHub marketplace guidance](https://help.openai.com/en/articles/20001504-importing-and-syncing-plugin-marketplaces-from-github).
 
 A GitHub push does not update an OpenAI Directory draft or published listing. Upload this ZIP in the Plugins portal and connect/scan the bundled server under **MCPs**. After installation, each user still completes **Connect** and OAuth for their account.
 
@@ -51,4 +53,4 @@ node provided_plugins/scripts/audit-gpt-plugin.mjs
 
 ## Mobile availability
 
-The private **Add custom MCP server** flow is for ChatGPT Web. For ChatGPT mobile, the AgentStack plugin must be approved and available through the Plugin Directory; users then connect the listing and invoke it from **Work** with the same account. OpenAI's [plugin guidelines](https://developers.openai.com/plugins/plugin-guidelines) require published plugins to work reliably on desktop and mobile. Do not tell end users to import the publisher ZIP or install the Codex desktop entrypoint.
+The private **Add custom MCP server** flow is for ChatGPT Web. For ChatGPT mobile, the AgentStack plugin must be approved and available through the Plugin Directory; users then connect the listing and invoke it in Chat or Work with the same account. OpenAI's [plugin guidelines](https://developers.openai.com/plugins/plugin-guidelines) require published plugins to work reliably on desktop and mobile. Do not tell end users to import the publisher ZIP or install the Codex desktop entrypoint.

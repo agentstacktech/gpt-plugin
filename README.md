@@ -4,7 +4,7 @@ Installable Agent Plugin for **ChatGPT**, **Codex**, and other Agent Plugins hos
 
 The server exposes one remote MCP connector with two tools: `agentstack.execute` for write-capable batches and `agentstack.read` for read-only batches. Action names come from the live `/mcp/actions` catalog.
 
-**ChatGPT Web:** connect the remote MCP from the browser and use it in ChatGPT Work. **Mobile:** the private custom MCP connection is web-only; mobile use requires the approved AgentStack listing to be available in ChatGPT Work. See [CHATGPT_WEB_MOBILE.md](CHATGPT_WEB_MOBILE.md).
+**ChatGPT Chat:** install the approved public AgentStack listing, connect it once, then mention **@AgentStack** in an ordinary Chat or Work conversation. **Mobile:** the private custom MCP connection is web-only; mobile use requires the approved public listing. A GitHub-imported personal plugin is Desktop only. See [CHATGPT_WEB_MOBILE.md](CHATGPT_WEB_MOBILE.md).
 
 **Directory plugin (ChatGPT / Codex / Perplexity):** run **Get started** to check the current AgentStack session. If sign-in is required, activate the host's **Connect/Authenticate** control; the host opens OAuth after that action. A chat reply cannot open a browser tab, and missing tools alone do not prove sign-in is required. See [MCP_CONNECT.md](MCP_CONNECT.md).
 
@@ -26,8 +26,8 @@ AgentStack is a full backend ecosystem: 8DNA hierarchical data, Rules Engine, Bu
 
 ### ChatGPT browser and mobile
 
-1. Connect in ChatGPT Web, then use **Work** and **@AgentStack** in the browser.
-2. For mobile, install and connect the approved AgentStack Plugin Directory listing, then use **Work** on the same account/workspace.
+1. Install the approved public listing, connect AgentStack, then use **@AgentStack** in a regular Chat or Work conversation.
+2. On mobile, use the approved listing from Chat or Work with the same account/workspace. Personal GitHub imports marked Desktop only are not mobile-compatible.
 3. Full setup and troubleshooting: [CHATGPT_WEB_MOBILE.md](CHATGPT_WEB_MOBILE.md).
 
 ### Directory plugin for other hosts
