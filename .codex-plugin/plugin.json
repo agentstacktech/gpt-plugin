@@ -9,6 +9,7 @@
   },
   "skills": "./skills/",
   "mcpServers": "./.mcp.json",
+  "onboardingSkill": "./skills/get-started/SKILL.md",
   "interface": {
     "displayName": "AgentStack",
     "shortDescription": "Work Graph control plane",
@@ -28,7 +29,7 @@
     "privacyPolicyURL": "https://agentstack.tech/privacy-policy",
     "termsOfServiceURL": "https://agentstack.tech/terms-of-service",
     "defaultPrompt": [
-      "Help me connect AgentStack (Connect on the bundled MCP, then auth.get_profile).",
+      "Check my AgentStack connection and start OAuth only if needed.",
       "What is the next Work Graph step on this project?",
       "List my AgentStack projects."
     ],

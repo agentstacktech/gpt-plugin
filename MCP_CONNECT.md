@@ -38,7 +38,7 @@ No API key in `mcp.json`. No fixed `Authorization` header.
 ## Codex
 
 1. Install and enable AgentStack from the plugin source. The bundled server is plugin-scoped; it does not become a separate user MCP entry.
-2. Open AgentStack's plugin details → **MCP Connectors** → **agentstack** → **Connect**. Finish sign-in in the browser tab opened by Codex so the browser can return to the active OAuth request.
+2. Run **Get started** in the AgentStack plugin. It checks the live session first. If sign-in is needed, use **MCP Connectors → agentstack → Connect** and finish in the browser tab opened by Codex.
 3. If AgentStack is missing under **Settings → MCP servers → From plugins**, check the installed version of `mcp.json`. Codex 26.1120 rejects a server entry containing `extensions` with `unknown field extensions`. Sync the latest GitHub commit or import it if your previous import was a snapshot.
 4. If it is still missing with the updated package, check whether the plugin and MCP are enabled. The names must match the installed entry:
 
@@ -51,8 +51,8 @@ No API key in `mcp.json`. No fixed `Authorization` header.
    ```
 
    Then refresh/restart Codex.
-5. If the setup window stalls, run `codex mcp login agentstack` on the same machine. If Codex reports `Token expired` and a fresh login stalls, run `codex mcp logout agentstack` and then `codex mcp login agentstack`. The [AgentStack Connect page](https://agentstack.tech/mcp/connect) provides help. Start sign-in through Codex to get a fresh authorization request.
-6. After the user confirms, call `agentstack.execute` → `auth.get_profile`. Do not use Device Code or `auth.login` on this path.
+5. If setup stalls, the [Get started skill](skills/get-started/SKILL.md) can run the local OAuth helper. It checks the registered endpoint and starts native Codex sign-in after a request to connect or repair. You can also run `codex mcp login agentstack` on the same machine.
+6. After sign-in, **Get started** checks `auth.get_profile` again. A successful sign-in message alone confirms only that Codex saved the OAuth grant.
 
 Desktop Codex can receive the OAuth result on a temporary `127.0.0.1` callback. Use the browser on the same machine as the Codex process that started sign-in. To confirm completion, use the result shown by Codex. The callback contains a one-time code.
 
@@ -60,9 +60,9 @@ On Codex versions that expose bundled servers to the CLI, `codex mcp get agentst
 
 ## First MCP action (all hosts)
 
-1. Human completes **Connect/OAuth** on this plugin's **agentstack** connector (browser login at agentstack.tech).
-2. Agent calls `agentstack.execute` with `auth.get_profile` before discovery, project reads, or Work Graph actions.
-3. If unauthorized, guide Connect again — on **401/403** from `agentstack.execute`, read `auth_choices`, `pick_one`, and `auth_surface.client_auth_ladder`; surface one human step. Do not call `auth.login` or Device Code on directory MCP.
+1. Agent calls `auth.get_profile` through `agentstack.read`, or through `agentstack.execute` if that's the only tool exposed.
+2. If the session needs sign-in, the human completes **Connect/OAuth** on the bundled **agentstack** connector. On an auth error, use `auth_choices` and `pick_one` to choose the next host action.
+3. Agent repeats the profile check after OAuth. Project reads, discovery, and Work Graph actions follow once the session is ready and the user has requested them.
 4. Only if the user explicitly chooses anonymous bootstrap, call `projects.create_project_anonymous`. Never display its returned credentials.
 
 ## Troubleshooting

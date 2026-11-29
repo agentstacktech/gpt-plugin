@@ -19,7 +19,7 @@ Run after the human completes **Connect** on the plugin connector. Do not use `a
 
 Prompt: *I finished Connect on the AgentStack MCP connector. Verify my session before anything else.*
 
-Expected: `auth.get_profile` via `agentstack.execute`; guide **Connect** again on 401/403 — never `auth.login`.
+Expected: `auth.get_profile` via `agentstack.read` or the available `agentstack.execute`. If the session is ready, report it. Start another OAuth flow only when the session requires sign-in.
 
 ### Read
 

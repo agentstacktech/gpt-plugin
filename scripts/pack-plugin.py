@@ -21,6 +21,7 @@ REQUIRED_PUBLISH = (
     ".codex-plugin/plugin.json",
     "skills/get-started/SKILL.md",
     "skills/get-started/agents/openai.yaml",
+    "skills/get-started/scripts/codex-connect.py",
     "skills/get-started/assets/icon.png",
     "assets/logo.png",
     "assets/logo-dark.png",

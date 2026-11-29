@@ -9,7 +9,7 @@ Two paths — do not mix steps ([MCP_CONNECT.md](MCP_CONNECT.md) · [GPT_QUICKST
 - [ ] ZIP built with root `mcp.json` (`streamable-http`, `https://agentstack.tech/mcp`) — [DIRECTORY_SUBMIT.md](DIRECTORY_SUBMIT.md).
 - [ ] Plugin installed in ChatGPT / Codex / Perplexity (not Actions-only).
 - [ ] Human completed **Connect** on connector **agentstack** (OAuth at agentstack.tech).
-- [ ] Agent called `auth.get_profile` via `agentstack.execute` before discovery or project reads.
+- [ ] Agent called `auth.get_profile` via `agentstack.read` (or `agentstack.execute` if that's the only tool available) before discovery or project reads.
 - [ ] On 401/403: agent surfaces **Connect** again — not `auth.login` or Device Code in chat.
 - [ ] `tools/list` shows `agentstack.execute` and `agentstack.read` on the same MCP connector.
 - [ ] Smoke prompt: “List my AgentStack projects” → `projects.get_projects`.

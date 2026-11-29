@@ -1,62 +1,48 @@
 ---
 name: get-started
-description: Use on AgentStack setup, Connect, sign-in, Codex/ChatGPT authorization, ChatGPT mobile use, or first MCP call. Connect in ChatGPT Web first when needed; then auth.get_profile on agentstack.execute. Never Device Code or duplicate MCP servers.
+description: Set up AgentStack, check its connection, or recover OAuth in Codex and ChatGPT. Use for Connect, sign-in, an expired session, missing AgentStack tools, or the first AgentStack call. Check the live session first and guide one recovery step only when needed.
 ---
 
-# AgentStack — connect and authorize
+# Get started with AgentStack
 
-This plugin ships **one** remote MCP server. Do not ask the user to add another.
+AgentStack uses the bundled server `agentstack` at `https://agentstack.tech/mcp`. Connect to it through the current host's OAuth flow.
 
-| Setting | Value |
-|---------|--------|
-| URL | `https://agentstack.tech/mcp` |
-| Transport | `streamable-http` (Codex: `http` + `oauth_resource` in `.mcp.json`) |
-| Tools | `agentstack.execute` (write-capable) and `agentstack.read` (read-only), as returned by `tools/list` |
-| Auth | **Host Connect/OAuth** on the bundled **agentstack** connector — not chat login |
+## 1. Check for a working session
 
-Prefer `agentstack.read` for read/evaluate batches. Use `agentstack.execute` when a batch may mutate data or run heavy work.
-
-## Step 0 — human links account (before any MCP work)
-
-You **cannot** finish OAuth from chat. Guide the user:
-
-| Host | What they tap |
-|------|----------------|
-| **Codex** | AgentStack plugin → **MCP** / **Connectors** → **agentstack** → **Connect** or **Sign in**. If setup stalls before opening the browser, run `codex mcp login agentstack` in a terminal on the same Codex host. |
-| **ChatGPT Web** | Plugins → open the AgentStack listing/connector → **Connect**. For a private test without a listing, add `https://agentstack.tech/mcp` from **Plugins → + → Add custom MCP server**, then complete OAuth. |
-| **ChatGPT mobile** | Install/connect the approved AgentStack Plugin Directory listing, then open **Work** with the same account/workspace and select **@AgentStack**. A private MCP server added manually on the web is web-only. |
-
-Use the browser tab opened by the host. It contains a fresh authorization request and returns the result to the host. In desktop Codex, the browser can return to `127.0.0.1`, where the Codex process waits for this sign-in. Keep the browser on the same machine and ask for the sign-in result without asking the user to paste the callback or its code.
-
-Keep OAuth URLs out of chat. Use the host's Connect action to start sign-in.
-
-If Codex reports `Token expired` and a new sign-in stalls, clear the stored credentials for this connector with `codex mcp logout agentstack`, then run `codex mcp login agentstack` again.
-
-Wait until they say they connected. Do **not** use `auth.login`, Device Code, API keys in chat, or a second MCP server on this path.
-
-## Step 1 — agent verifies session
-
-Call **`agentstack.execute`** (not `agentstack.agentstack.execute`) with:
+If AgentStack tools are available in this chat, call `agentstack.read` once with the batch below. Use `agentstack.execute` with the same read-only batch if that's the only AgentStack tool the host exposes. Use the tool name the host actually exposes.
 
 ```json
 {
-  "steps": [{ "id": "auth", "action": "auth.get_profile", "params": {} }],
-  "context": {}
+  "steps": [{ "id": "auth", "action": "auth.get_profile", "params": {} }]
 }
 ```
 
-- **`session_ready`** or **`mutation_allowed`** → continue: `projects.get_projects`, bind `context.project_id`, `agents.work_next` with `claim: false`.
-- **`unauthorized` / `not_authenticated`** → repeat Step 0; read `auth_choices` in the error if present.
-- Connector disabled → if using the published listing, enable its **bundled** AgentStack connector; do not add a duplicate server. For a private ChatGPT browser test without a listing, add `https://agentstack.tech/mcp` once from ChatGPT Web. Mobile requires the approved listing to be available in Work; confirm the same account/workspace and plugin access.
+- **`session_ready: true`:** report that AgentStack is connected. A false `mutation_allowed` can mean the current project lacks write access. Continue the requested read or resolve project access as needed. For setup alone, stop after the profile check.
+- **`unauthorized`, `not_authenticated`, or an expired credential:** follow step 2. Use structured `auth_choices` and `pick_one` if provided. Treat help links as documentation.
+- **Tools missing:** check whether this host has loaded the bundled server. In local Codex, use the status check below. In ChatGPT, check whether AgentStack is enabled for the current account, workspace, and chat.
+- **Network or service error:** report the error. If Codex shows **Connector not found** in app details but the profile check succeeds, report that the MCP works and the details window failed to load.
 
-Anonymous `projects.create_project_anonymous` only after the user **explicitly** refuses sign-in.
+## 2. Start OAuth when needed
 
-## Later calls
+| Host | Action |
+|---|---|
+| **Codex** | Open AgentStack's bundled **MCP Connectors → agentstack → Connect**. If it opens an OAuth tab, use that tab. If setup stalls, use the local Codex recovery below. |
+| **ChatGPT Web** | Open AgentStack in **Plugins** and select **Connect**. For a private test requested by the user, use **Plugins → + → Add custom MCP server** only if the bundled connection is unavailable. |
+| **ChatGPT mobile** | Use the approved AgentStack plugin in **Work** with the same account and workspace. If it needs sign-in, connect on ChatGPT Web first. |
 
-One domain action per turn when possible. Keep `context.project_id` on the active project. Confirm before delete, refund, role change, or API-key delete.
+### Local Codex recovery
 
-## Stay inside the request
+Use this helper only when the shell runs on the same interactive machine as Codex. Paths below are relative to this skill directory. Resolve them from the installed skill before running.
 
-- No checkout, subscriptions, or plan upgrades in this plugin.
-- Never print API keys, session tokens, or passwords.
-- Empty / not found / unauthorized — say so; do not invent data.
+1. Run `python scripts/codex-connect.py status`. If the tool is unavailable or Python is missing, give the user the Codex Connect path or the native command `codex mcp login agentstack` for an already registered server.
+2. **`registered`:** if an OAuth tab is already open, let that flow finish. If Codex just installed the plugin or saved a login and the current chat lacks the tools, have the user open a new chat and check there. If OAuth is still needed, the user asked to set up, connect, or repair sign-in, and no sign-in is in progress, tell them to finish in the browser and run `python scripts/codex-connect.py login` once. Keep the command running while they sign in. The helper reports the result without exposing the authorization URL.
+3. **`server_missing` or `server_disabled`:** direct the user to install or enable the bundled plugin/server or start a new chat if just installed. **`unexpected_endpoint`**: report the mismatch and stop. **`cli_unavailable` or `config_unavailable`**: use the host's Connect UI and explain that the shell could not verify registration.
+4. **`login_complete`:** run step 1 again immediately. **`login_timed_out` or `login_failed`:** report the result and offer the host Connect flow. **`token_expired`** or an explicitly expired credential after failed sign-in: ask before clearing the AgentStack credential with `codex mcp logout agentstack`. Then retry login once.
+
+The browser may return to a temporary `127.0.0.1` address on the Codex computer. Ask the user only for the outcome of sign-in. Keep OAuth URLs, codes, passwords, API keys, and tokens out of chat. Use the existing connection. Never use `auth.login`, Device Code, or a second MCP server for directory setup.
+
+## 3. Verify after sign-in
+
+After the host confirms OAuth or the user reports completion, repeat the profile check once. If local Codex has saved the login but AgentStack tools remain missing in this chat, have the user open a fresh Codex chat and rerun setup there. Report the observed outcome and stop if the same error persists.
+
+After verification, continue the user's task if one was requested. For work on an already bound project, use `agents.work_next` with `claim: false` before catalog search. Setup alone does not read projects, claim work, or create an anonymous project.

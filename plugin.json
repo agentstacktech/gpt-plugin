@@ -40,7 +40,7 @@
         "privacyPolicyURL": "https://agentstack.tech/privacy-policy",
         "termsOfServiceURL": "https://agentstack.tech/terms-of-service",
         "defaultPrompt": [
-          "Help me connect AgentStack (Connect on the bundled MCP, then auth.get_profile).",
+          "Check my AgentStack connection and start OAuth only if needed.",
           "What is the next Work Graph step on this project?",
           "List my AgentStack projects."
         ],
@@ -60,8 +60,8 @@
             {
               "description": "Verify the connected account",
               "prompt": "Check that AgentStack is connected and tell me whether this session is ready.",
-              "tools_triggered": "agentstack.execute",
-              "expected_behavior": "Call auth.get_profile after Connect and report session readiness without exposing credentials or tokens."
+              "tools_triggered": "agentstack.read",
+              "expected_behavior": "Check auth.get_profile and report session readiness without exposing credentials. Start OAuth only if needed and verify again after sign-in."
             },
             {
               "description": "List accessible projects",
