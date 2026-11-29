@@ -39,7 +39,8 @@ No API key in `mcp.json`. No fixed `Authorization` header.
 
 1. Install and enable AgentStack from the plugin source. The bundled server is plugin-scoped; it does not become a separate user MCP entry.
 2. Open AgentStack's plugin details → **MCP Connectors** → **agentstack** → **Connect**. Sign in at **https://agentstack.tech**.
-3. If the server is absent from the **From plugins** list in MCP settings, check that both the plugin and its bundled server are enabled in Codex. The names must match the installed entry:
+3. If the connector is visible in AgentStack's plugin details but absent from the global MCP settings **From plugins** section, the package has loaded its MCP declaration. Codex desktop has a known UI discrepancy where a plugin-provided MCP can be missing from that global list. See [openai/codex#17360](https://github.com/openai/codex/issues/17360). Reinstalling the plugin or adding a second standalone MCP entry does not repair that UI list; connect from the plugin details instead.
+4. Only if the connector is also missing from AgentStack's plugin details, check that the plugin and its bundled server are enabled in Codex. The names must match the installed entry:
 
    ```toml
    [plugins."agentstack@<marketplace>"]
@@ -50,8 +51,8 @@ No API key in `mcp.json`. No fixed `Authorization` header.
    ```
 
    Then refresh/restart Codex.
-4. Fallback: **https://agentstack.tech/mcp/connect**, then Connect again in Codex.
-5. After the user confirms, call `agentstack.execute` → `auth.get_profile`. Do not use Device Code or `auth.login` on this path.
+5. Fallback: **https://agentstack.tech/mcp/connect**, then Connect again in Codex.
+6. After the user confirms, call `agentstack.execute` → `auth.get_profile`. Do not use Device Code or `auth.login` on this path.
 
 The generic `codex mcp list` command lists user-configured MCP servers. A plugin-bundled server is managed under the plugin's MCP settings, so use the plugin's **MCP Connectors** view to find or connect it.
 
@@ -66,9 +67,9 @@ The generic `codex mcp list` command lists user-configured MCP servers. A plugin
 
 | Symptom | Likely cause | Fix |
 |---------|----------------|-----|
-| No MCP / “local only” | Actions-only setup, an old listing package, or the plugin/server is disabled in Codex | For Codex, explicitly enable the plugin and its bundled `agentstack` server in `config.toml`. For the public ChatGPT listing, upload the ZIP and connect/scan the server in the Plugins portal; a GitHub push alone does not update that listing. |
+| No MCP / “local only” | Actions-only setup, an old listing package, or the plugin/server is disabled in Codex | For Codex, explicitly enable the plugin and its bundled `agentstack` server in `config.toml`. If plugin details already show its MCP but the global **From plugins** list does not, follow the known UI discrepancy above. For the public ChatGPT listing, upload the ZIP and connect/scan the server in the Plugins portal; a GitHub push alone does not update that listing. |
 | Review test cases are missing | Cases are supplied by the root Agent Plugins manifest | Add five positive and three negative MCP cases in `plugin.json`; enter reviewer credentials in the portal, never in the ZIP |
-| Plugin appears, but its MCP connector is absent from Codex | The plugin/server may be disabled, or the host loaded a stale plugin copy | Confirm the installed cache contains root `mcp.json`; enable both `plugins.<plugin>@<marketplace>.enabled` and `plugins.<plugin>@<marketplace>.mcp_servers.agentstack.enabled`, then refresh/restart Codex. For ChatGPT's public listing, upload the current ZIP and connect/scan `https://agentstack.tech/mcp` in the publisher portal. |
+| Plugin details show MCP, but global MCP settings omit it | Codex desktop UI does not consistently list plugin-provided MCP servers; see [openai/codex#17360](https://github.com/openai/codex/issues/17360) | Connect through AgentStack's plugin details → **MCP Connectors** → **agentstack**. Do not add a duplicate standalone server. If MCP is missing from plugin details too, then check the installed cache and plugin/server enabled state. |
 | Newspaper / shield icon after install | Skill lacks `agents/openai.yaml` icons | Ship `skills/get-started/agents/openai.yaml` and `assets/icon.png` |
 | Empty tools list | Connector scan or session issue | Retry Connect; probe `tools/list` via [mcp_connector_scan_live_test.py](../../agentstack-core/scripts/mcp_connector_scan_live_test.py); expect `agentstack.execute` and `agentstack.read` |
 | Unauthorized after Connect | Connector still unsigned or stale token | Pick `plugin_connect_oauth` or `browser_connect_help` from `auth_choices`; re-probe with `auth.get_profile` |
