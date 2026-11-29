@@ -21,7 +21,7 @@ If AgentStack tools are available in this chat, call `agentstack.read` once with
 
 - **`session_ready: true`:** report that AgentStack is connected. A false `mutation_allowed` can mean the current project lacks write access. Continue the requested read or resolve project access as needed. For setup alone, stop after the profile check.
 - **`unauthorized`, `not_authenticated`, or an expired credential:** follow step 2. Use structured `auth_choices` and `pick_one` if provided. Treat help links as documentation.
-- **Tools missing:** in local Codex with a shell, run the connection check below now. In ChatGPT without a local shell, check whether AgentStack is enabled for the current account, workspace, and chat.
+- **Tools missing:** if the host offers tool search, look up the AgentStack connector and its tools. In local Codex with a shell, run the connection check below. In a Codex setup chat without a shell, use the startup recovery below. In ChatGPT, check whether AgentStack is enabled for the current account, workspace, and chat.
 - **Network or service error:** report the error. If Codex shows **Connector not found** in app details but the profile check succeeds, report that the MCP works and the details window failed to load.
 
 ## 2. Start OAuth when needed
@@ -31,6 +31,10 @@ If AgentStack tools are available in this chat, call `agentstack.read` once with
 | **Codex** | Open AgentStack's bundled **MCP Connectors → agentstack → Connect**. If it opens an OAuth tab, use that tab. If setup stalls, use the local Codex recovery below. |
 | **ChatGPT Web** | Open AgentStack in **Plugins** and select **Connect**. For a private test requested by the user, use **Plugins → + → Add custom MCP server** only if the bundled connection is unavailable. |
 | **ChatGPT mobile** | Use the approved AgentStack plugin in **Work** with the same account and workspace. If it needs sign-in, connect on ChatGPT Web first. |
+
+### Codex setup chat without a shell
+
+Right after installation, Codex can start this chat while the MCP server is still loading. If the AgentStack tools are missing, ask the user to wait a few seconds and retry the profile check **in the same chat**. On that turn, find the tools again and run step 1. If the tools still don't load, use **Settings → MCP → From plugins → agentstack**. Start OAuth only when Codex offers **Authenticate** or reports that sign-in is required. If the row is connected, check tool availability and report that state without asking the user to sign in again.
 
 ### Local Codex recovery
 

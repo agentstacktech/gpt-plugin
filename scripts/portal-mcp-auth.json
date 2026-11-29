@@ -1,0 +1,6 @@
+{
+  "type": "oauth",
+  "client": {
+    "mode": "dcr"
+  }
+}

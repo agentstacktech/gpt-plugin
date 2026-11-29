@@ -75,6 +75,7 @@ On Codex versions that expose bundled servers to the CLI, `codex mcp get agentst
 | Newspaper / shield icon after install | Skill lacks `agents/openai.yaml` icons | Ship `skills/get-started/agents/openai.yaml` and `assets/icon.png` |
 | Empty tools list | Connector scan or session issue | Retry Connect; probe `tools/list` via [mcp_connector_scan_live_test.py](../../agentstack-core/scripts/mcp_connector_scan_live_test.py); expect `agentstack.execute` and `agentstack.read` |
 | Setup stalls or Codex reports `Token expired` | Codex could not open a fresh OAuth request or still has stale local credentials | Start a new OAuth request for the bundled server as above, then probe `auth.get_profile`. |
+| The first setup message has no AgentStack tools, but Codex shows the server is connected | The chat started before Codex finished loading the MCP tools | Wait a few seconds and ask for a connection check again in the same chat. If it happens repeatedly on desktop, raise the top-level Codex setting `mcp_optional_startup_grace_ms` from its default `1000` to `10000`. This also gives other optional MCP servers more time at startup. |
 | Works in curl, not in ChatGPT | Wrong path (Actions vs MCP) | Use directory `mcp.json` path above |
 | Unknown tool `agentstack.agentstack.execute` | Host/model prefixed connector id onto `agentstack.execute` | Call the `tools/list` name `agentstack.execute` (or `agentstack_execute`). Server also accepts the double-prefix as an alias after Core hot-sync. |
 

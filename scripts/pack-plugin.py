@@ -43,10 +43,8 @@ def main() -> int:
     # The OpenAI submission portal reads the OAuth mode from this extension.
     portal_mcp = json.loads((root / "mcp.json").read_text(encoding="utf-8"))
     extensions = portal_mcp["mcpServers"]["agentstack"].setdefault("extensions", {})
-    extensions.setdefault("com.openai", {})["auth"] = {
-        "type": "oauth",
-        "client": {"mode": "dcr"},
-    }
+    portal_auth = root / "scripts/portal-mcp-auth.json"
+    extensions.setdefault("com.openai", {})["auth"] = json.loads(portal_auth.read_text(encoding="utf-8"))
 
     out_dir = root / ".publish"
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -64,7 +62,7 @@ def main() -> int:
             if path.suffix.lower() == ".zip":
                 continue
             arc = rel.as_posix()
-            if arc == "scripts/pack-plugin.py":
+            if arc in {"scripts/pack-plugin.py", "scripts/portal-mcp-auth.json"}:
                 continue
             if "\\" in arc or arc.startswith("/") or ".." in rel.parts:
                 print(f"FAIL unsafe path {arc}", file=sys.stderr)

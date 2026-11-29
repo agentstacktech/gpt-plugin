@@ -33,6 +33,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- Recover when Codex opens the setup chat before its optional MCP servers finish starting.
 - Let Get started diagnose the local MCP connection and verify OAuth even when the installation chat has no AgentStack tools yet.
 - Check the live AgentStack session before prompting for OAuth. Local Codex setup can start native sign-in for the registered AgentStack server and verify the session afterwards.
 - Guide Codex users through a fresh host OAuth request when setup stalls or the stored AgentStack token expires.
