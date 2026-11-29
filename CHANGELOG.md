@@ -33,6 +33,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- Clarify setup when the current chat has neither AgentStack tools nor access to the Codex host.
 - Use the installed Codex profile for AgentStack setup checks, and distinguish a server that is invisible to the terminal from an OAuth failure.
 - Recover when Codex opens the setup chat before its optional MCP servers finish starting.
 - Let Get started diagnose the local MCP connection and verify OAuth even when the installation chat has no AgentStack tools yet.

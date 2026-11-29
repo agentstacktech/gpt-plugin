@@ -34,7 +34,7 @@ If AgentStack tools are available in this chat, call `agentstack.read` once with
 
 ### Codex setup chat without a shell
 
-Right after installation, Codex can start this chat while the MCP server is still loading. If the AgentStack tools are missing, ask the user to wait a few seconds and retry the profile check **in the same chat**. On that turn, find the tools again and run step 1. If the tools still don't load, use **Settings → MCP → From plugins → agentstack**. Start OAuth only when Codex offers **Authenticate** or reports that sign-in is required. If the row is connected, check tool availability and report that state without asking the user to sign in again.
+Right after installation, Codex can start this chat while the MCP server is still loading. If the host can refresh its tool list, refresh it and look for the tools once. Otherwise, or if they remain missing, explain that this chat cannot verify the connection. The user can continue in a local Codex chat that exposes the installed AgentStack tools. For ChatGPT Work on the web or mobile, the plugin and its connector must be available and connected in that ChatGPT account and workspace. Do not claim that the server is missing or that OAuth needs to be repeated based only on absent tools in this chat.
 
 ### Local Codex recovery
 
