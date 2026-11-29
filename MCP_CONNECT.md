@@ -39,7 +39,17 @@ No API key in `mcp.json`. No fixed `Authorization` header.
 
 1. Install and enable AgentStack from the plugin source. The bundled server is plugin-scoped; it does not become a separate user MCP entry.
 2. Open AgentStack's plugin details → **MCP Connectors** → **agentstack** → **Connect**. Sign in at **https://agentstack.tech**.
-3. If the server is absent from the plugin's **MCP Connectors** section, check the Codex setting `plugins.<plugin>@<marketplace>.mcp_servers.agentstack.enabled`. Set it to `true`, then refresh/restart Codex. The plugin name and marketplace name must match the installed entry.
+3. If the server is absent from the **From plugins** list in MCP settings, check that both the plugin and its bundled server are enabled in Codex. The names must match the installed entry:
+
+   ```toml
+   [plugins."agentstack@<marketplace>"]
+   enabled = true
+
+   [plugins."agentstack@<marketplace>".mcp_servers.agentstack]
+   enabled = true
+   ```
+
+   Then refresh/restart Codex.
 4. Fallback: **https://agentstack.tech/mcp/connect**, then Connect again in Codex.
 5. After the user confirms, call `agentstack.execute` → `auth.get_profile`. Do not use Device Code or `auth.login` on this path.
 
@@ -56,9 +66,9 @@ The generic `codex mcp list` command lists user-configured MCP servers. A plugin
 
 | Symptom | Likely cause | Fix |
 |---------|----------------|-----|
-| No MCP / “local only” | Actions-only setup, an old listing package, or the bundled server is disabled in Codex | For Codex, check the plugin's `mcp_servers.agentstack.enabled` setting and turn it on. For the public ChatGPT listing, upload the ZIP and connect/scan the server in the Plugins portal; a GitHub push alone does not update that listing. |
+| No MCP / “local only” | Actions-only setup, an old listing package, or the plugin/server is disabled in Codex | For Codex, explicitly enable the plugin and its bundled `agentstack` server in `config.toml`. For the public ChatGPT listing, upload the ZIP and connect/scan the server in the Plugins portal; a GitHub push alone does not update that listing. |
 | Review test cases are missing | Cases are supplied by the root Agent Plugins manifest | Add five positive and three negative MCP cases in `plugin.json`; enter reviewer credentials in the portal, never in the ZIP |
-| Plugin appears, but its MCP connector is absent from Codex | The plugin's bundled server may be disabled, or the host loaded a stale plugin copy | Confirm the installed cache contains root `mcp.json`; set `plugins.<plugin>@<marketplace>.mcp_servers.agentstack.enabled = true`, then refresh/restart Codex. For ChatGPT's public listing, upload the current ZIP and connect/scan `https://agentstack.tech/mcp` in the publisher portal. |
+| Plugin appears, but its MCP connector is absent from Codex | The plugin/server may be disabled, or the host loaded a stale plugin copy | Confirm the installed cache contains root `mcp.json`; enable both `plugins.<plugin>@<marketplace>.enabled` and `plugins.<plugin>@<marketplace>.mcp_servers.agentstack.enabled`, then refresh/restart Codex. For ChatGPT's public listing, upload the current ZIP and connect/scan `https://agentstack.tech/mcp` in the publisher portal. |
 | Newspaper / shield icon after install | Skill lacks `agents/openai.yaml` icons | Ship `skills/get-started/agents/openai.yaml` and `assets/icon.png` |
 | Empty tools list | Connector scan or session issue | Retry Connect; probe `tools/list` via [mcp_connector_scan_live_test.py](../../agentstack-core/scripts/mcp_connector_scan_live_test.py); expect `agentstack.execute` and `agentstack.read` |
 | Unauthorized after Connect | Connector still unsigned or stale token | Pick `plugin_connect_oauth` or `browser_connect_help` from `auth_choices`; re-probe with `auth.get_profile` |
