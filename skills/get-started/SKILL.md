@@ -22,10 +22,15 @@ You **cannot** finish OAuth from chat. Guide the user:
 
 | Host | What they tap |
 |------|----------------|
-| **Codex** | AgentStack plugin → **MCP** / **Connectors** → **agentstack** → **Connect** or **Sign in** |
+| **Codex** | AgentStack plugin → **MCP** / **Connectors** → **agentstack** → **Connect** or **Sign in**. If setup stalls before opening the browser, run `codex mcp login agentstack` in a terminal on the same Codex host. |
 | **ChatGPT Web** | Plugins → open the AgentStack listing/connector → **Connect**. For a private test without a listing, add `https://agentstack.tech/mcp` from **Plugins → + → Add custom MCP server**, then complete OAuth. |
 | **ChatGPT mobile** | Install/connect the approved AgentStack Plugin Directory listing, then open **Work** with the same account/workspace and select **@AgentStack**. A private MCP server added manually on the web is web-only. |
-| **Fallback** | Open **https://agentstack.tech/mcp/connect** or **https://agentstack.tech/login**, sign in, then **Connect** again on the bundled connector |
+
+Use the browser tab opened by the host. It contains a fresh authorization request and returns the result to the host. In desktop Codex, the browser can return to `127.0.0.1`, where the Codex process waits for this sign-in. Keep the browser on the same machine and ask for the sign-in result without asking the user to paste the callback or its code.
+
+Keep OAuth URLs out of chat. Use the host's Connect action to start sign-in.
+
+If Codex reports `Token expired` and a new sign-in stalls, clear the stored credentials for this connector with `codex mcp logout agentstack`, then run `codex mcp login agentstack` again.
 
 Wait until they say they connected. Do **not** use `auth.login`, Device Code, API keys in chat, or a second MCP server on this path.
 

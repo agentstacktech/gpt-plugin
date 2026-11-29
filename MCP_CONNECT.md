@@ -38,7 +38,7 @@ No API key in `mcp.json`. No fixed `Authorization` header.
 ## Codex
 
 1. Install and enable AgentStack from the plugin source. The bundled server is plugin-scoped; it does not become a separate user MCP entry.
-2. Open AgentStack's plugin details → **MCP Connectors** → **agentstack** → **Connect**. Sign in at **https://agentstack.tech**.
+2. Open AgentStack's plugin details → **MCP Connectors** → **agentstack** → **Connect**. Finish sign-in in the browser tab opened by Codex so the browser can return to the active OAuth request.
 3. If AgentStack is missing under **Settings → MCP servers → From plugins**, check the installed version of `mcp.json`. Codex 26.1120 rejects a server entry containing `extensions` with `unknown field extensions`. Sync the latest GitHub commit or import it if your previous import was a snapshot.
 4. If it is still missing with the updated package, check whether the plugin and MCP are enabled. The names must match the installed entry:
 
@@ -51,10 +51,12 @@ No API key in `mcp.json`. No fixed `Authorization` header.
    ```
 
    Then refresh/restart Codex.
-5. Fallback: **https://agentstack.tech/mcp/connect**, then Connect again in Codex.
+5. If the setup window stalls, run `codex mcp login agentstack` on the same machine. If Codex reports `Token expired` and a fresh login stalls, run `codex mcp logout agentstack` and then `codex mcp login agentstack`. The [AgentStack Connect page](https://agentstack.tech/mcp/connect) provides help. Start sign-in through Codex to get a fresh authorization request.
 6. After the user confirms, call `agentstack.execute` → `auth.get_profile`. Do not use Device Code or `auth.login` on this path.
 
-The generic `codex mcp list` command lists user-configured MCP servers. A plugin-bundled server is managed under the plugin's MCP settings, so use the plugin's **MCP Connectors** view to find or connect it.
+Desktop Codex can receive the OAuth result on a temporary `127.0.0.1` callback. Use the browser on the same machine as the Codex process that started sign-in. To confirm completion, use the result shown by Codex. The callback contains a one-time code.
+
+On Codex versions that expose bundled servers to the CLI, `codex mcp get agentstack --json` shows whether the plugin's server is registered and enabled.
 
 ## First MCP action (all hosts)
 
@@ -72,7 +74,7 @@ The generic `codex mcp list` command lists user-configured MCP servers. A plugin
 | Plugin details show MCP, but global MCP settings omit it | Codex 26.1120 could read the previous package metadata but rejected the server entry at runtime | Sync or re-import the current GitHub package and check **From plugins** again. |
 | Newspaper / shield icon after install | Skill lacks `agents/openai.yaml` icons | Ship `skills/get-started/agents/openai.yaml` and `assets/icon.png` |
 | Empty tools list | Connector scan or session issue | Retry Connect; probe `tools/list` via [mcp_connector_scan_live_test.py](../../agentstack-core/scripts/mcp_connector_scan_live_test.py); expect `agentstack.execute` and `agentstack.read` |
-| Unauthorized after Connect | Connector still unsigned or stale token | Pick `plugin_connect_oauth` or `browser_connect_help` from `auth_choices`; re-probe with `auth.get_profile` |
+| Setup stalls or Codex reports `Token expired` | Codex could not open a fresh OAuth request or still has stale local credentials | Start a new OAuth request for the bundled server as above, then probe `auth.get_profile`. |
 | Works in curl, not in ChatGPT | Wrong path (Actions vs MCP) | Use directory `mcp.json` path above |
 | Unknown tool `agentstack.agentstack.execute` | Host/model prefixed connector id onto `agentstack.execute` | Call the `tools/list` name `agentstack.execute` (or `agentstack_execute`). Server also accepts the double-prefix as an alias after Core hot-sync. |
 

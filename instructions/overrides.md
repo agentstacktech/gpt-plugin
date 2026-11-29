@@ -11,10 +11,10 @@ OAuth happens **in the host and browser**, not inside your chat reply. On any se
 1. **Tell the user** to link the bundled connector (pick the path that matches their host — any one is enough):
    - **Codex:** open the **AgentStack** plugin → **MCP** / **Connectors** → server **agentstack** → **Connect** or **Sign in** → complete login at **https://agentstack.tech** when the browser opens → return to Codex and confirm here.
    - **ChatGPT (directory plugin):** same — plugin **MCPs** tab → **agentstack** → **Connect** → sign in at agentstack.tech.
-   - **Browser fallback:** **https://agentstack.tech/mcp/connect** (or **https://agentstack.tech/login**), then **Connect** again on the bundled connector.
+   - **Codex fallback:** if setup stalls before opening a browser tab, run `codex mcp login agentstack` on the same Codex host. If Codex reports `Token expired` and a new sign-in stalls, run `codex mcp logout agentstack` and start sign-in again. Send the user to the tab opened by Codex. Avoid sending OAuth links in chat.
 2. **Wait** for explicit confirmation ("connected", "signed in", "done") before project reads, Work Graph, or discovery.
 3. **Then** call the bundled MCP tool **`agentstack.execute`** with **`auth.get_profile`**. Success = `session_ready` or `mutation_allowed` in the profile card.
-4. **On failure:** use structured **`auth_choices`** and **`pick_one`** from the response (also on `auth_surface.client_auth_ladder`) — surface the chosen human step verbatim; do not invent Device Code or `auth.login`.
+4. **On failure:** use structured **`auth_choices`** and **`pick_one`** from the response (also on `auth_surface.client_auth_ladder`) to choose the host's Connect action. Treat help URLs as documentation and start sign-in from the host.
 5. **Stop** until step 3 succeeds: no `projects.*`, `discovery.*`, or `agents.work_next`.
 
 **Do not** on directory MCP: `auth.login` / collect password in chat, Device Code, paste API keys in chat, add a **second** custom MCP server, or `projects.create_project_anonymous` unless the user explicitly chooses anonymous bootstrap.

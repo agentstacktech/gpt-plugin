@@ -33,6 +33,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- Guide Codex users through a fresh host OAuth request when setup stalls or the stored AgentStack token expires.
 - Restore AgentStack under Codex MCP settings after GitHub import. Codex 26.1120 rejects per-server `extensions` during runtime registration. GitHub imports use OAuth discovery and the OpenAI submission ZIP includes explicit OAuth DCR settings.
 - Session probe: instructions and `get-started` skill forbid inventing `agentstack.agentstack.execute` (connector-id double prefix). Call `tools/list` name `agentstack.execute` / `agentstack_execute`. Core accepts the double-prefix as a `tools/call` alias.
 - Codex/ChatGPT auth: human-first Connect ladder in `get-started`, overrides, and manifests; Core returns `auth_choices` for openai directory MCP clients (`mcp_client_family`).
