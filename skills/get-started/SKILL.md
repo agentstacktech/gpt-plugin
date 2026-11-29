@@ -46,7 +46,8 @@ Run `python scripts/codex-connect.py check` on the local Codex computer. This ch
 |---|---|
 | `oauth_tools_available` | Codex loaded the AgentStack tools with OAuth. If tools are exposed in this chat, run the profile check. Otherwise report the verified connection and explain that a new chat is needed for tool use. |
 | `oauth_required` | If an OAuth tab is already open, let it finish. Otherwise, for an explicit setup or sign-in request, tell the user to finish in the browser and run `python scripts/codex-connect.py login` once. Use the host's permission flow if needed. Keep the command running while the user signs in. |
-| `server_missing`, `server_disabled`, or `server_not_loaded` | Identify the registration or activation problem. Use the bundled plugin's setup or enable control. |
+| `server_missing` or `installed_server_not_visible` | The terminal could not see the registration. Check **Settings → MCP → From plugins → agentstack** in the Codex window the user is using. If Codex shows it as connected, report that the terminal check did not verify that connection. Use OAuth only if Codex offers **Authenticate**. |
+| `server_disabled` or `server_not_loaded` | Check the bundled plugin's enable control and report whether Codex loaded the server. |
 | `unexpected_endpoint` | Report the endpoint mismatch and stop. |
 | `cli_unavailable`, `config_unavailable`, or `discovery_unavailable` | Report what Codex could verify. Give the host Connect path if the check could not establish whether OAuth is needed. |
 
