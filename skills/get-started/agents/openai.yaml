@@ -3,4 +3,11 @@ interface:
   short_description: "Verify or repair your AgentStack connection."
   icon_small: "./assets/icon.png"
   icon_large: "./assets/icon.png"
-  default_prompt: "Set up AgentStack. Check the live connection, using the local Codex helper if AgentStack tools are missing in this chat. Start OAuth only if needed, then verify the result."
+  default_prompt: "Set up AgentStack. Use auth.get_profile through the bundled MCP dependency first. If this chat lacks the tools, say it cannot access the connector; do not infer OAuth is needed or suggest a local helper unless a same-machine Codex shell is available. Start OAuth only when the host or auth result requires it, then verify."
+dependencies:
+  tools:
+    - type: "mcp"
+      value: "agentstack"
+      description: "Check the AgentStack session and use the AgentStack MCP tools."
+      transport: "streamable_http"
+      url: "https://agentstack.tech/mcp"
