@@ -3,4 +3,4 @@ interface:
   short_description: "Verify or repair your AgentStack connection."
   icon_small: "./assets/icon.png"
   icon_large: "./assets/icon.png"
-  default_prompt: "Check whether AgentStack is connected. If it needs sign-in, help me start OAuth and verify the connection."
+  default_prompt: "Set up AgentStack. Check the live connection, using the local Codex helper if AgentStack tools are missing in this chat. Start OAuth only if needed, then verify the result."

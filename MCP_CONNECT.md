@@ -51,7 +51,7 @@ No API key in `mcp.json`. No fixed `Authorization` header.
    ```
 
    Then refresh/restart Codex.
-5. If setup stalls, the [Get started skill](skills/get-started/SKILL.md) can run the local OAuth helper. It checks the registered endpoint and starts native Codex sign-in after a request to connect or repair. You can also run `codex mcp login agentstack` on the same machine.
+5. If this setup chat has no AgentStack tools, the [Get started skill](skills/get-started/SKILL.md) checks the registered endpoint and live tool list through local Codex. It starts native sign-in when Codex reports that OAuth is required and the user asked to connect. You can also run `codex mcp login agentstack` on the same machine.
 6. After sign-in, **Get started** checks `auth.get_profile` again. A successful sign-in message alone confirms only that Codex saved the OAuth grant.
 
 Desktop Codex can receive the OAuth result on a temporary `127.0.0.1` callback. Use the browser on the same machine as the Codex process that started sign-in. To confirm completion, use the result shown by Codex. The callback contains a one-time code.

@@ -7,6 +7,8 @@ description: Set up AgentStack, check its connection, or recover OAuth in Codex 
 
 AgentStack uses the bundled server `agentstack` at `https://agentstack.tech/mcp`. Connect to it through the current host's OAuth flow.
 
+**Setup is an action request.** When the user asks to set up AgentStack in Codex, run the profile check or the local connection check before replying. A missing MCP tool in this setup chat is a reason to run the local check. The plugin mention identifies the plugin and does not determine where the shell is running.
+
 ## 1. Check for a working session
 
 If AgentStack tools are available in this chat, call `agentstack.read` once with the batch below. Use `agentstack.execute` with the same read-only batch if that's the only AgentStack tool the host exposes. Use the tool name the host actually exposes.
@@ -19,7 +21,7 @@ If AgentStack tools are available in this chat, call `agentstack.read` once with
 
 - **`session_ready: true`:** report that AgentStack is connected. A false `mutation_allowed` can mean the current project lacks write access. Continue the requested read or resolve project access as needed. For setup alone, stop after the profile check.
 - **`unauthorized`, `not_authenticated`, or an expired credential:** follow step 2. Use structured `auth_choices` and `pick_one` if provided. Treat help links as documentation.
-- **Tools missing:** check whether this host has loaded the bundled server. In local Codex, use the status check below. In ChatGPT, check whether AgentStack is enabled for the current account, workspace, and chat.
+- **Tools missing:** in local Codex with a shell, run the connection check below now. In ChatGPT without a local shell, check whether AgentStack is enabled for the current account, workspace, and chat.
 - **Network or service error:** report the error. If Codex shows **Connector not found** in app details but the profile check succeeds, report that the MCP works and the details window failed to load.
 
 ## 2. Start OAuth when needed
@@ -34,15 +36,22 @@ If AgentStack tools are available in this chat, call `agentstack.read` once with
 
 Use this helper only when the shell runs on the same interactive machine as Codex. Paths below are relative to this skill directory. Resolve them from the installed skill before running.
 
-1. Run `python scripts/codex-connect.py status`. If the tool is unavailable or Python is missing, give the user the Codex Connect path or the native command `codex mcp login agentstack` for an already registered server.
-2. **`registered`:** if an OAuth tab is already open, let that flow finish. If Codex just installed the plugin or saved a login and the current chat lacks the tools, have the user open a new chat and check there. If OAuth is still needed, the user asked to set up, connect, or repair sign-in, and no sign-in is in progress, tell them to finish in the browser and run `python scripts/codex-connect.py login` once. Keep the command running while they sign in. The helper reports the result without exposing the authorization URL.
-3. **`server_missing` or `server_disabled`:** direct the user to install or enable the bundled plugin/server or start a new chat if just installed. **`unexpected_endpoint`**: report the mismatch and stop. **`cli_unavailable` or `config_unavailable`**: use the host's Connect UI and explain that the shell could not verify registration.
-4. **`login_complete`:** run step 1 again immediately. **`login_timed_out` or `login_failed`:** report the result and offer the host Connect flow. **`token_expired`** or an explicitly expired credential after failed sign-in: ask before clearing the AgentStack credential with `codex mcp logout agentstack`. Then retry login once.
+Run `python scripts/codex-connect.py check` on the local Codex computer. This checks both registration and the live tool list through Codex. If the sandbox blocks network access, use the host's permission flow and retry once. If the shell, Python, or the helper is unavailable, explain that limitation and use the host Connect UI.
+
+| Result | Next action |
+|---|---|
+| `oauth_tools_available` | Codex loaded the AgentStack tools with OAuth. If tools are exposed in this chat, run the profile check. Otherwise report the verified connection and explain that a new chat is needed for tool use. |
+| `oauth_required` | If an OAuth tab is already open, let it finish. Otherwise, for an explicit setup or sign-in request, tell the user to finish in the browser and run `python scripts/codex-connect.py login` once. Use the host's permission flow if needed. Keep the command running while the user signs in. |
+| `server_missing`, `server_disabled`, or `server_not_loaded` | Identify the registration or activation problem. Use the bundled plugin's setup or enable control. |
+| `unexpected_endpoint` | Report the endpoint mismatch and stop. |
+| `cli_unavailable`, `config_unavailable`, or `discovery_unavailable` | Report what Codex could verify. Give the host Connect path if the check could not establish whether OAuth is needed. |
+
+The login command uses native Codex OAuth, then checks the tools again. `oauth_tools_available` confirms that Codex can load them. `login_complete` confirms that Codex saved the grant but tool discovery did not confirm the connection. If the tool is available, finish with the profile check. For `login_timed_out` or `login_failed`, report the outcome. If Codex explicitly reports `token_expired` after a failed sign-in, ask before clearing the AgentStack credential with `codex mcp logout agentstack`. After clearing it, retry once.
 
 The browser may return to a temporary `127.0.0.1` address on the Codex computer. Ask the user only for the outcome of sign-in. Keep OAuth URLs, codes, passwords, API keys, and tokens out of chat. Use the existing connection. Never use `auth.login`, Device Code, or a second MCP server for directory setup.
 
 ## 3. Verify after sign-in
 
-After the host confirms OAuth or the user reports completion, repeat the profile check once. If local Codex has saved the login but AgentStack tools remain missing in this chat, have the user open a fresh Codex chat and rerun setup there. Report the observed outcome and stop if the same error persists.
+After the host confirms OAuth or the user reports completion, repeat the profile check once if the tools are available. If they are missing in local Codex, use the connection check above unless the login helper just verified the tools. Report what the check confirmed before directing the user to a fresh chat.
 
 After verification, continue the user's task if one was requested. For work on an already bound project, use `agents.work_next` with `claim: false` before catalog search. Setup alone does not read projects, claim work, or create an anonymous project.

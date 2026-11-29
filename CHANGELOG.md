@@ -33,6 +33,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- Let Get started diagnose the local MCP connection and verify OAuth even when the installation chat has no AgentStack tools yet.
 - Check the live AgentStack session before prompting for OAuth. Local Codex setup can start native sign-in for the registered AgentStack server and verify the session afterwards.
 - Guide Codex users through a fresh host OAuth request when setup stalls or the stored AgentStack token expires.
 - Restore AgentStack under Codex MCP settings after GitHub import. Codex 26.1120 rejects per-server `extensions` during runtime registration. GitHub imports use OAuth discovery and the OpenAI submission ZIP includes explicit OAuth DCR settings.
