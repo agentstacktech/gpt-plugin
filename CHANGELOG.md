@@ -21,6 +21,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- Clarify that setup chats cannot open OAuth browser tabs and must not infer authentication is required from missing tools alone.
 - Align the directory listing and review materials with the live two-tool MCP surface (`agentstack.execute` + `agentstack.read`).
 - Keep OAuth instructions visible in the OpenAI scanner-safe handshake and align its accepted tool keys with OpenAI's documented per-tool `securitySchemes` field.
 - Document one shared ChatGPT/Codex plugin listing backed by the same remote MCP; clarify ChatGPT Web setup, mobile Plugin Directory requirements, and Work usage across devices.

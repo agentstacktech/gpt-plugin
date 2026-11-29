@@ -6,7 +6,7 @@ The server exposes one remote MCP connector with two tools: `agentstack.execute`
 
 **ChatGPT Web:** connect the remote MCP from the browser and use it in ChatGPT Work. **Mobile:** the private custom MCP connection is web-only; mobile use requires the approved AgentStack listing to be available in ChatGPT Work. See [CHATGPT_WEB_MOBILE.md](CHATGPT_WEB_MOBILE.md).
 
-**Directory plugin (ChatGPT / Codex / Perplexity):** run **Get started** to check the current AgentStack session. If the session needs sign-in, finish OAuth in the browser opened by the host. The agent verifies the connection before project work. See [MCP_CONNECT.md](MCP_CONNECT.md).
+**Directory plugin (ChatGPT / Codex / Perplexity):** run **Get started** to check the current AgentStack session. If sign-in is required, activate the host's **Connect/Authenticate** control; the host opens OAuth after that action. A chat reply cannot open a browser tab, and missing tools alone do not prove sign-in is required. See [MCP_CONNECT.md](MCP_CONNECT.md).
 
 **Custom GPT Actions** (optional second path): API key or OAuth on your own GPT via OpenAPI — not the directory ZIP connector.
 

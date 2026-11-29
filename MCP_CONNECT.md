@@ -38,7 +38,7 @@ No API key in `mcp.json`. No fixed `Authorization` header.
 ## Codex
 
 1. Install and enable AgentStack from the plugin source. The bundled server is plugin-scoped; it does not become a separate user MCP entry.
-2. Run **Get started** in the AgentStack plugin. It checks the live session first. If sign-in is needed, use **MCP Connectors → agentstack → Connect** and finish in the browser tab opened by Codex.
+2. Run **Get started** in the AgentStack plugin. It checks the live session first. If sign-in is required and Codex shows **MCP Connectors → agentstack → Connect/Authenticate**, activate that control; Codex may then open the browser tab. The chat itself cannot launch a local OAuth tab. If no control is visible, do not infer that OAuth is required from missing tools alone.
 3. If AgentStack is missing under **Settings → MCP servers → From plugins**, check the installed version of `mcp.json`. Codex 26.1120 rejects a server entry containing `extensions` with `unknown field extensions`. Sync the latest GitHub commit or import it if your previous import was a snapshot.
 4. If it is still missing with the updated package, check whether the plugin and MCP are enabled. The names must match the installed entry:
 
